@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useCallback, useMemo } from "react";
 import { useSearchParams } from "react-router";
 
 export function useEventFilters() {
@@ -8,7 +8,8 @@ export function useEventFilters() {
   const filters = useMemo(() => {
     return {
       format: searchParams.get("format") || "",
-      isPaid: isPaidParam === "true" ? true : isPaidParam === "false" ? false : "",
+      isPaid:
+        isPaidParam === "true" ? true : isPaidParam === "false" ? false : "",
       category: searchParams.get("category") || "",
       search: searchParams.get("search") || "",
       city: searchParams.get("city") || "All",
@@ -27,7 +28,7 @@ export function useEventFilters() {
       } else {
         params.delete(key);
       }
-    })
+    });
     setSearchParams(params);
   }
 
@@ -64,14 +65,29 @@ export function useEventFilters() {
   }
 
   const hasActiveFilters = useMemo(() => {
-    return Boolean(filters.format || filters.isPaid !== "" || filters.category || filters.search || filters.city !== "All" || filters.sort !== "startDate" || filters.order !== "asc");
+    return Boolean(
+      filters.format ||
+      filters.isPaid !== "" ||
+      filters.category ||
+      filters.search ||
+      filters.city !== "All" ||
+      filters.sort !== "startDate" ||
+      filters.order !== "asc" ||
+      filters.startDate ||
+      filters.endDate,
+    );
   }, [filters]);
 
-  function resetFilters() {
+  const resetFilters = useCallback(() => {
     setSearchParams(new URLSearchParams());
-  }
+  }, [setSearchParams]);
 
   return {
-    apiQueryString, updateParams, searchParams, filters, hasActiveFilters, resetFilters,
+    apiQueryString,
+    updateParams,
+    searchParams,
+    filters,
+    hasActiveFilters,
+    resetFilters,
   };
 }
