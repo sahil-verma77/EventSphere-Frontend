@@ -48,8 +48,8 @@ export const EventFilterBar = memo(() => {
   const [isDatePickerOpen, setIsDatePickerOpen] = useState(false);
   const [calendarTab, setCalendarTab] = useState("dates");
   const [range, setRange] = useState({
-    from: filters.startDate ? parseISO(filters.startDate) : undefined,
-    to: filters.endDate ? parseISO(filters.endDate) : undefined,
+    from: filters.startDate ? parseISO(filters.startDate) : null,
+    to: filters.endDate ? parseISO(filters.endDate) : null,
   });
   const datePickerRef = useRef(null);
   const [isMobile, setIsMobile] = useState(false);
@@ -152,15 +152,13 @@ export const EventFilterBar = memo(() => {
   }, []);
 
   useEffect(() => {
-    // My useEffect
     setSearchVal(filters.search || "");
   }, [filters.search]);
 
   useEffect(() => {
-    // My useEffect
     setRange({
-      from: filters.startDate ? parseISO(filters.startDate) : undefined,
-      to: filters.endDate ? parseISO(filters.endDate) : undefined,
+      from: filters.startDate ? parseISO(filters.startDate) : null,
+      to: filters.endDate ? parseISO(filters.endDate) : null,
     });
   }, [filters.startDate, filters.endDate]);
 
@@ -533,7 +531,6 @@ export const EventFilterBar = memo(() => {
           <button
             onClick={() => {
               resetFilters();
-              setRange({ from: undefined, to: undefined });
               setIsDatePickerOpen(false);
             }}
             type="button"
