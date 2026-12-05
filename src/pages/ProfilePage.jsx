@@ -7,6 +7,7 @@ import {
   Bookmark,
   Building,
   Calendar,
+  Compass,
   Edit3,
   Mail,
   MapPin,
@@ -23,6 +24,8 @@ import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Link } from "react-router";
 import { QRCode } from "react-qr-code";
+import TicketPassCard from "@/components/events/TicketPassCard";
+import EditProfileForm from "@/components/profile/EditProfileForm";
 
 export default function ProfilePage() {
   const [profileData, setUseProfileData] = useState(null);
@@ -200,6 +203,10 @@ export default function ProfilePage() {
               </button>
 
               <button
+                onClick={() => {
+                  setTab("edit");
+                  document.querySelector(".tabs-navigation")?.scrollIntoView();
+                }}
                 type="button"
                 className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-lg text-xs font-medium px-3 py-1.5 bg-[#E65100] text-white hover:bg-[#D84315] shadow-sm"
               >
@@ -299,7 +306,7 @@ export default function ProfilePage() {
       </section>
 
       {/* Tabs Navigation */}
-      <section className="space-y-6">
+      <section className="tabs-navigation space-y-6 scroll-mt-20">
         <div className="flex items-center gap-2 border-b border-[#EBE8DF] pb-2 overflow-x-auto no-scrollbar">
           {tabButtons.map(({ id, title, total, Icon }) => (
             <button
@@ -433,10 +440,53 @@ export default function ProfilePage() {
         )}
 
         {tab === "ticket" && (
-          <QRCode size={70} value="" viewBox={`0 0 256 256`} />
+          <div className="space-y-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <h3 className="text-lg font-bold text-stone-900">
+                  Active Passes & Reservations
+                </h3>
+                <p className="text-xs text-stone-500">
+                  Verified digital check-in passes for upcoming gatherings.
+                </p>
+              </div>
+              <Link to="/explore">
+                <Button variant="outline" size="sm" className="gap-2">
+                  <Compass className="w-4 h-4" />
+                  <span>Browse More Events</span>
+                </Button>
+              </Link>
+            </div>
+
+            {registrations.length > 0 ? (
+              registrations.map((ticket) => (
+                <TicketPassCard key={ticket._id || ticket.id} ticket={ticket} />
+              ))
+            ) : (
+              <div className="bg-white rounded-3xl border border-[#EBE8DF] p-12 text-center max-w-lg mx-auto space-y-4 shadow-subtle">
+                <div className="w-14 h-14 bg-orange-50 text-[#E65100] rounded-2xl flex items-center justify-center mx-auto border border-orange-100">
+                  <Ticket className="w-7 h-7" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="font-bold text-base text-stone-900">
+                    No active event passes
+                  </h4>
+                  <p className="text-xs text-stone-500">
+                    You haven't registered for any upcoming conclaves yet.
+                    Explore our curated calendar!
+                  </p>
+                </div>
+                <Link to="/explore">
+                  <Button variant="primary" size="sm">
+                    Explore Gatherings
+                  </Button>
+                </Link>
+              </div>
+            )}
+          </div>
         )}
 
-        {tab === "edit" && <h1>edit</h1>}
+        {tab === "edit" && <EditProfileForm />}
       </section>
     </div>
   );
