@@ -44,7 +44,6 @@ export default function ProfilePage() {
     setIsLoading(true);
     try {
       const { data } = await api.get(`/api/dummy/auth/me`);
-      console.log(data);
       setUseProfileData(data);
     } catch (error) {}
     setIsLoading(false);
